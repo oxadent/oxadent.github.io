@@ -1059,7 +1059,13 @@ window.addEventListener("touchmove", (e) => {
         <footer class="footer py-4">
             <div class="container">
                 <div class="row align-items-center">
-                    <div class="col-lg-4 text-lg-start">Copyright &copy; Oxa Dent 2025</div>
+                    <script>
+                        const currentYear = new Date().getFullYear();
+                        copyright = document.getElementById("copyright-text");
+                        copyright.innerText = `Copyright Oxa Dent + ${currentYear}`;
+                        
+                    </script>
+                    <div class="col-lg-4 text-lg-start" id="copyright-text"></div>
                     <div class="col-lg-4 my-3 my-lg-0">
                         <a class="btn btn-dark btn-social mx-2" href="https://www.facebook.com/klinikaoxadent" aria-label="Facebook"><i class="fab fa-facebook-f"></i></a>
                         <a class="btn btn-dark btn-social mx-2" href="https://www.instagram.com/oxadent/" aria-label="LinkedIn"><i class="fab fa-instagram"></i></a>
