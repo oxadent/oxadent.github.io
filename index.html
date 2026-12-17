@@ -1059,12 +1059,7 @@ window.addEventListener("touchmove", (e) => {
         <footer class="footer py-4">
             <div class="container">
                 <div class="row align-items-center">
-                    <script>
-                        const currentYear = new Date().getFullYear();
-                        copyright = document.getElementById("copyright-text");
-                        copyright.innerHTML = `Copyright &copy Oxa Dent + ${currentYear}`;
-                        
-                    </script>
+                   
                     <div class="col-lg-4 text-lg-start" id="copyright-text"></div>
                     <div class="col-lg-4 my-3 my-lg-0">
                         <a class="btn btn-dark btn-social mx-2" href="https://www.facebook.com/klinikaoxadent" aria-label="Facebook"><i class="fab fa-facebook-f"></i></a>
@@ -1077,6 +1072,12 @@ window.addEventListener("touchmove", (e) => {
                 </div>
             </div>
         </footer>
+         <script>
+                        const currentYear = new Date().getFullYear();
+                        copyright = document.getElementById("copyright-text");
+                        copyright.innerHTML = `Copyright &copy Oxa Dent + ${currentYear}`;
+                        
+                    </script>
         <!-- Portfolio Modals-->
         <!-- Portfolio item 1 modal popup-->
         <div class="portfolio-modal modal fade" id="portfolioModal1" tabindex="-1" role="dialog" aria-hidden="true">
