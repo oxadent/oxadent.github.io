@@ -11409,3 +11409,229 @@ section#contact form#contactForm :-ms-input-placeholder {
 	-webkit-animation: kenburns-top 15s linear infinite alternate-reverse both;
 	        animation: kenburns-top 15s linear infinite alternate-reverse both;
 }
+
+/* ==========================================
+   OXA DENT - FAQ SECTION
+========================================== */
+
+#faq {
+    scroll-margin-top: 70px;
+}
+
+#faq .oxadent-accordion {
+    --bs-accordion-active-color: #212529;
+    --bs-accordion-active-bg: #f5f5f5;
+    --bs-accordion-btn-focus-box-shadow: none;
+}
+
+#faq .accordion-item {
+    margin-bottom: 15px;
+    border: 1px solid #e5e5e5;
+    border-radius: 12px;
+    overflow: hidden;
+    background-color: #fff;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.035);
+    transition: box-shadow 0.25s ease;
+}
+
+#faq .accordion-item:hover {
+    box-shadow: 0 6px 20px rgba(0, 0, 0, 0.07);
+}
+
+#faq .accordion-button {
+    padding: 23px 25px;
+    background-color: #fff;
+    color: #212529;
+    font-family: "Montserrat", sans-serif;
+    font-size: 16px;
+    font-weight: 600;
+    line-height: 1.5;
+    border-radius: 0;
+    box-shadow: none;
+}
+
+#faq .accordion-button:not(.collapsed) {
+    background-color: #f5f5f5;
+    color: #212529;
+    box-shadow: none;
+}
+
+#faq .accordion-button:focus-visible {
+    outline: 2px solid #555;
+    outline-offset: -4px;
+}
+
+/* Replace Bootstrap arrow with plus/minus */
+
+#faq .accordion-button::after {
+    content: "+";
+    background-image: none;
+    font-family: Arial, sans-serif;
+    font-size: 25px;
+    font-weight: 400;
+    line-height: 1;
+    width: 25px;
+    height: 25px;
+    text-align: center;
+    transform: none;
+    margin-left: auto;
+}
+
+#faq .accordion-button:not(.collapsed)::after {
+    content: "\2212";
+    background-image: none;
+    transform: none;
+}
+
+#faq .accordion-body {
+    padding: 20px 25px 25px;
+    color: #6c757d;
+    font-size: 15px;
+    line-height: 1.9;
+    background-color: #fff;
+}
+
+
+/* ==========================================
+   OXA DENT - CLINIC LOCATION SECTION
+========================================== */
+
+#location {
+    scroll-margin-top: 70px;
+}
+
+#location .oxadent-map-wrapper {
+    width: 100%;
+    height: 100%;
+    min-height: 480px;
+    position: relative;
+    overflow: hidden;
+    border-radius: 16px;
+    background-color: #e9ecef;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.08);
+}
+
+#location .oxadent-map-wrapper iframe {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    display: block;
+    border: 0;
+}
+
+#location .oxadent-location-card {
+    height: 100%;
+    padding: 35px;
+    background-color: #fff;
+    border-radius: 16px;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.06);
+}
+
+#location .oxadent-info-item {
+    display: flex;
+    align-items: flex-start;
+    gap: 16px;
+    margin: 20px 0;
+}
+
+#location .oxadent-info-icon {
+    width: 45px;
+    height: 45px;
+    min-width: 45px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background-color: #f1f1f1;
+    border-radius: 50%;
+    color: #212529;
+    font-size: 17px;
+}
+
+#location .oxadent-info-item h5 {
+    font-size: 16px;
+    margin-bottom: 10px;
+}
+
+#location .oxadent-phone {
+    display: block;
+    color: #343a40;
+    font-size: 15px;
+    text-decoration: none;
+    margin-bottom: 6px;
+    transition: color 0.2s ease;
+}
+
+#location .oxadent-phone:hover {
+    color: #000;
+    text-decoration: underline;
+}
+
+#location .oxadent-opening-row {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    gap: 5px 12px;
+    margin-bottom: 10px;
+    font-size: 14px;
+    color: #6c757d;
+}
+
+#location .oxadent-opening-row strong {
+    color: #212529;
+    white-space: nowrap;
+}
+
+#location .oxadent-location-card hr {
+    border-color: #d9d9d9;
+    opacity: 0.6;
+}
+
+#location .btn {
+    border-radius: 8px;
+    font-family: "Montserrat", sans-serif;
+    font-weight: 600;
+}
+
+
+/* ==========================================
+   RESPONSIVE STYLES
+========================================== */
+
+@media (max-width: 991.98px) {
+    #location .oxadent-map-wrapper {
+        min-height: 350px;
+    }
+}
+
+@media (max-width: 575.98px) {
+    #faq .accordion-button {
+        font-size: 14px;
+        padding: 18px;
+    }
+
+    #faq .accordion-body {
+        font-size: 14px;
+        padding: 18px;
+    }
+
+    #location .oxadent-location-card {
+        padding: 22px;
+    }
+
+    #location .oxadent-map-wrapper {
+        min-height: 300px;
+    }
+
+    #location .oxadent-opening-row {
+        flex-direction: column;
+        gap: 3px;
+    }
+
+    #location .oxadent-info-icon {
+        width: 38px;
+        height: 38px;
+        min-width: 38px;
+        font-size: 15px;
+    }
+}
