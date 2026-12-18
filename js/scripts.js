@@ -1,54 +1,115 @@
 /*!
-* Start Bootstrap - Agency v7.0.12 (https://startbootstrap.com/theme/agency)
+* Start Bootstrap - Agency v7.0.12
 * Copyright 2013-2023 Start Bootstrap
-* Licensed under MIT (https://github.com/StartBootstrap/startbootstrap-agency/blob/master/LICENSE)
+* Licensed under MIT
 */
 //
 // Scripts
-// 
+//
 
 window.addEventListener('DOMContentLoaded', event => {
 
     // Navbar shrink function
     var navbarShrink = function () {
         const navbarCollapsible = document.body.querySelector('#mainNav');
+
         if (!navbarCollapsible) {
             return;
         }
-        if (window.scrollY === 0) {
-            navbarCollapsible.classList.remove('navbar-shrink')
-        } else {
-            navbarCollapsible.classList.add('navbar-shrink')
-        }
 
+        if (window.scrollY === 0) {
+            navbarCollapsible.classList.remove('navbar-shrink');
+        } else {
+            navbarCollapsible.classList.add('navbar-shrink');
+        }
     };
 
-    // Shrink the navbar 
+    // Shrink the navbar
     navbarShrink();
 
     // Shrink the navbar when page is scrolled
     document.addEventListener('scroll', navbarShrink);
 
-    //  Activate Bootstrap scrollspy on the main nav element
+    // Activate Bootstrap ScrollSpy
     const mainNav = document.body.querySelector('#mainNav');
+
     if (mainNav) {
         new bootstrap.ScrollSpy(document.body, {
             target: '#mainNav',
             rootMargin: '0px 0px -40%',
         });
-    };
+    }
 
-    // Collapse responsive navbar when toggler is visible
-    const navbarToggler = document.body.querySelector('.navbar-toggler');
-    const responsiveNavItems = [].slice.call(
-        document.querySelectorAll('#navbarResponsive .nav-link')
+    // ==========================================
+    // OXA DENT - RESPONSIVE NAVIGATION
+    // ==========================================
+
+    const navbarToggler = document.querySelector(
+        '#mainNav .navbar-toggler'
     );
-    responsiveNavItems.map(function (responsiveNavItem) {
-        responsiveNavItem.addEventListener('click', () => {
-            if (window.getComputedStyle(navbarToggler).display !== 'none') {
-                navbarToggler.click();
-            }
+
+    const navbarResponsive = document.getElementById(
+        'navbarResponsive'
+    );
+
+    // Shared function to close mobile navigation
+    function closeMobileNavbar() {
+
+        if (!navbarToggler || !navbarResponsive) {
+            return;
+        }
+
+        // Do not collapse desktop navigation
+        if (window.getComputedStyle(navbarToggler).display === 'none') {
+            return;
+        }
+
+        // Close only if currently open
+        if (navbarResponsive.classList.contains('show')) {
+
+            const collapse = bootstrap.Collapse.getOrCreateInstance(
+                navbarResponsive,
+                {
+                    toggle: false
+                }
+            );
+
+            collapse.hide();
+        }
+    }
+
+    // Close mobile navigation when a nav link is clicked
+    const responsiveNavItems = document.querySelectorAll(
+        '#navbarResponsive .nav-link'
+    );
+
+    responsiveNavItems.forEach(function (responsiveNavItem) {
+
+        responsiveNavItem.addEventListener('click', function () {
+            closeMobileNavbar();
         });
+
     });
+
+    // ==========================================
+    // OXA DENT - GTRANSLATE LANGUAGE SELECTION
+    // ==========================================
+
+    document.addEventListener('change', function (event) {
+
+        const target = event.target;
+
+        if (!(target instanceof Element)) {
+            return;
+        }
+
+        // Detect the dynamically generated language dropdown
+        if (target.matches('.gtranslate_wrapper select')) {
+
+            closeMobileNavbar();
+
+        }
+
+    }, true);
 
 });
