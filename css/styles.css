@@ -11823,3 +11823,156 @@ section#contact form#contactForm :-ms-input-placeholder {
     overflow: hidden;
     transition: height 0.35s ease;
 }
+
+/* ==========================================
+   OXA DENT - MULTILINGUAL NAVIGATION FIX
+========================================== */
+
+#mainNav .navbar-brand {
+    min-width: 0;
+    flex-shrink: 1;
+}
+
+#mainNav .navbar-brand img {
+    max-width: 100%;
+    object-fit: contain;
+}
+
+#mainNav .navbar-collapse,
+#mainNav .navbar-nav,
+#mainNav .nav-item,
+#mainNav .gtranslate_wrapper {
+    min-width: 0;
+    max-width: 100%;
+}
+
+#mainNav .navbar-nav .nav-link {
+    white-space: normal;
+    overflow-wrap: anywhere;
+    word-break: normal;
+}
+
+#mainNav .gtranslate_wrapper select {
+    min-width: 0;
+    max-width: 100%;
+    box-sizing: border-box;
+}
+
+/* ==========================================
+   DESKTOP NAVIGATION
+========================================== */
+
+@media (min-width: 1200px) {
+
+    #mainNav .navbar-nav {
+        align-items: center;
+        flex-wrap: wrap;
+        justify-content: flex-end;
+    }
+
+    #mainNav .navbar-nav .nav-item {
+        margin-right: 0.35rem;
+    }
+
+    #mainNav .navbar-nav .nav-link {
+        font-size: clamp(11px, 0.95vw, 15px);
+        padding-left: 6px;
+        padding-right: 6px;
+        letter-spacing: 0.02em;
+    }
+
+    #mainNav .oxadent-language-selector {
+        margin-left: 8px;
+        flex-shrink: 0;
+    }
+
+    #mainNav .gtranslate_wrapper select {
+        width: 120px;
+        font-size: 12px;
+    }
+}
+
+/* ==========================================
+   MOBILE AND TABLET NAVIGATION
+========================================== */
+
+@media (max-width: 1199.98px) {
+
+    #mainNav {
+        padding-top: 0.75rem;
+        padding-bottom: 0.75rem;
+        background-color: #212529;
+    }
+
+    #mainNav > .container {
+        flex-wrap: wrap;
+        justify-content: space-between;
+    }
+
+    #mainNav .navbar-brand {
+        max-width: 60%;
+        margin-right: 10px;
+    }
+
+    #mainNav .navbar-toggler {
+        flex-shrink: 0;
+        max-width: 38%;
+        white-space: normal;
+        overflow-wrap: anywhere;
+    }
+
+    #mainNav .navbar-collapse {
+        flex-basis: 100%;
+        width: 100%;
+        max-width: 100%;
+    }
+
+    #mainNav .navbar-collapse.show {
+        max-height: 70vh;
+        max-height: 70dvh;
+        overflow-y: auto;
+        overflow-x: hidden;
+        overscroll-behavior: contain;
+    }
+
+    #mainNav .navbar-nav {
+        width: 100%;
+        max-width: 100%;
+        align-items: stretch;
+    }
+
+    #mainNav .navbar-nav .nav-item {
+        width: 100%;
+        margin-right: 0;
+    }
+
+    #mainNav .navbar-nav .nav-link {
+        display: block;
+        width: 100%;
+        padding: 10px 0;
+        font-size: 14px;
+        white-space: normal;
+        overflow-wrap: anywhere;
+    }
+
+    #mainNav .oxadent-language-selector {
+        width: 100%;
+        margin-left: 0;
+        margin-top: 15px;
+        margin-bottom: 10px;
+    }
+
+    #mainNav .gtranslate_wrapper {
+        width: 100%;
+        max-width: 100%;
+    }
+
+    #mainNav .gtranslate_wrapper select {
+        display: block;
+        width: 100%;
+        max-width: 100%;
+        min-width: 0;
+        padding: 12px;
+        font-size: 16px;
+    }
+}
