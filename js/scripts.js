@@ -1,115 +1,90 @@
 /*!
-* Start Bootstrap - Agency v7.0.12
+* Start Bootstrap - Agency v7.0.12 (https://startbootstrap.com/theme/agency)
 * Copyright 2013-2023 Start Bootstrap
-* Licensed under MIT
+* Licensed under MIT (https://github.com/StartBootstrap/startbootstrap-agency/blob/master/LICENSE)
 */
-//
-// Scripts
-//
 
-window.addEventListener('DOMContentLoaded', event => {
+window.addEventListener('DOMContentLoaded', () => {
+    const mainNav = document.getElementById('mainNav');
+    if (!mainNav) return;
 
-    // Navbar shrink function
-    var navbarShrink = function () {
-        const navbarCollapsible = document.body.querySelector('#mainNav');
+    const navbarToggler = mainNav.querySelector('.navbar-toggler');
+    const navbarResponsive = document.getElementById('navbarResponsive');
 
-        if (!navbarCollapsible) {
-            return;
-        }
+    // Preserve the original Agency navbar behavior.
+    function navbarShrink() {
+        mainNav.classList.toggle('navbar-shrink', window.scrollY !== 0);
+    }
 
-        if (window.scrollY === 0) {
-            navbarCollapsible.classList.remove('navbar-shrink');
-        } else {
-            navbarCollapsible.classList.add('navbar-shrink');
-        }
-    };
-
-    // Shrink the navbar
     navbarShrink();
+    document.addEventListener('scroll', navbarShrink, { passive: true });
 
-    // Shrink the navbar when page is scrolled
-    document.addEventListener('scroll', navbarShrink);
-
-    // Activate Bootstrap ScrollSpy
-    const mainNav = document.body.querySelector('#mainNav');
-
-    if (mainNav) {
-        new bootstrap.ScrollSpy(document.body, {
-            target: '#mainNav',
-            rootMargin: '0px 0px -40%',
-        });
-    }
-
-    // ==========================================
-    // OXA DENT - RESPONSIVE NAVIGATION
-    // ==========================================
-
-    const navbarToggler = document.querySelector(
-        '#mainNav .navbar-toggler'
-    );
-
-    const navbarResponsive = document.getElementById(
-        'navbarResponsive'
-    );
-
-    // Shared function to close mobile navigation
-    function closeMobileNavbar() {
-
-        if (!navbarToggler || !navbarResponsive) {
-            return;
-        }
-
-        // Do not collapse desktop navigation
-        if (window.getComputedStyle(navbarToggler).display === 'none') {
-            return;
-        }
-
-        // Close only if currently open
-        if (navbarResponsive.classList.contains('show')) {
-
-            const collapse = bootstrap.Collapse.getOrCreateInstance(
-                navbarResponsive,
-                {
-                    toggle: false
-                }
-            );
-
-            collapse.hide();
-        }
-    }
-
-    // Close mobile navigation when a nav link is clicked
-    const responsiveNavItems = document.querySelectorAll(
-        '#navbarResponsive .nav-link'
-    );
-
-    responsiveNavItems.forEach(function (responsiveNavItem) {
-
-        responsiveNavItem.addEventListener('click', function () {
-            closeMobileNavbar();
-        });
-
+    new bootstrap.ScrollSpy(document.body, {
+        target: '#mainNav',
+        rootMargin: '0px 0px -40%'
     });
 
-    // ==========================================
-    // OXA DENT - GTRANSLATE LANGUAGE SELECTION
-    // ==========================================
+    if (!navbarToggler || !navbarResponsive) return;
 
-    document.addEventListener('change', function (event) {
+    function closeMobileNavbar() {
+        if (getComputedStyle(navbarToggler).display === 'none') return;
 
-        const target = event.target;
-
-        if (!(target instanceof Element)) {
+        // Bootstrap ignores hide() during a collapse transition.
+        // If the menu is still opening, wait for it to finish.
+        if (navbarResponsive.classList.contains('collapsing')) {
+            if (navbarToggler.getAttribute('aria-expanded') === 'true') {
+                navbarResponsive.addEventListener(
+                    'shown.bs.collapse', closeMobileNavbar, { once: true }
+                );
+            }
             return;
         }
 
-        // Detect the dynamically generated language dropdown
-        if (target.matches('.gtranslate_wrapper select')) {
-
-            closeMobileNavbar();
-
+        if (navbarResponsive.classList.contains('show')) {
+            bootstrap.Collapse.getOrCreateInstance(
+                navbarResponsive, { toggle: false }
+            ).hide();
         }
+    }
 
-    }, true);
+    // Delegation also works if translation replaces text nodes.
+    mainNav.addEventListener('click', (event) => {
+        if (event.target instanceof Element &&
+            event.target.closest('#navbarResponsive .nav-link')) {
+            closeMobileNavbar();
+        }
+    });
 
+    // Run after the widget's own handler, not during its selection event.
+    let closeTimer;
+    function scheduleClose() {
+        clearTimeout(closeTimer);
+        closeTimer = setTimeout(closeMobileNavbar, 0);
+    }
+
+    function handleLanguageSelection(event) {
+        if (event.target instanceof HTMLSelectElement &&
+            event.target.matches('#oxadentLanguageSelector select') &&
+            event.target.value) {
+            scheduleClose();
+        }
+    }
+
+    // Capture at window level, including dynamically inserted selects.
+    window.addEventListener('input', handleLanguageSelection, true);
+    window.addEventListener('change', handleLanguageSelection, true);
+
+    // The live GTranslate widget updates <html lang> when it translates.
+    // This is a fallback if the widget does not emit a native change event.
+    let lastLanguage = document.documentElement.lang;
+    new MutationObserver(() => {
+        const language = document.documentElement.lang;
+        if (language !== lastLanguage) {
+            lastLanguage = language;
+            scheduleClose();
+        }
+    }).observe(document.documentElement, {
+        attributes: true,
+        attributeFilter: ['lang']
+    });
 });
