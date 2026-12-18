@@ -11635,3 +11635,63 @@ section#contact form#contactForm :-ms-input-placeholder {
         font-size: 15px;
     }
 }
+
+/* GTranslate CSS Below */
+/* ==========================================
+   OXA DENT - LANGUAGE SELECTOR
+========================================== */
+
+#mainNav .oxadent-language-selector {
+    display: flex;
+    align-items: center;
+    margin-left: 15px;
+}
+
+#mainNav .gtranslate_wrapper {
+    display: flex;
+    align-items: center;
+}
+
+#mainNav .gtranslate_wrapper select {
+    background-color: transparent;
+    color: #ffffff;
+    border: 1px solid rgba(255, 255, 255, 0.5);
+    border-radius: 6px;
+    padding: 8px 12px;
+    font-family: "Montserrat", sans-serif;
+    font-size: 13px;
+    font-weight: 500;
+    cursor: pointer;
+    max-width: 150px;
+    outline: none;
+    transition: all 0.3s ease;
+}
+
+#mainNav .gtranslate_wrapper select:hover {
+    background-color: rgba(255, 255, 255, 0.1);
+    border-color: #ffffff;
+}
+
+#mainNav .gtranslate_wrapper select:focus-visible {
+    outline: 2px solid #ffffff;
+    outline-offset: 3px;
+}
+
+#mainNav .gtranslate_wrapper select option {
+    background-color: #212529;
+    color: #ffffff;
+}
+
+/* Mobile responsive */
+
+@media (max-width: 991.98px) {
+    #mainNav .oxadent-language-selector {
+        margin-left: 0;
+        margin-top: 15px;
+        margin-bottom: 10px;
+    }
+
+    #mainNav .gtranslate_wrapper select {
+        min-width: 150px;
+    }
+}
